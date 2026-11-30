@@ -30,6 +30,7 @@ shared/shared.podspec
 appleApp/K_D/
 *.sh
 !.github/scripts/*.sh
+!social/xhamster/tools/*.sh
 .env
 
 GoogleService-Info.plist

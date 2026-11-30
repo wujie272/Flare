@@ -25,6 +25,10 @@ dependencies {
     implementation(projects.social.pixiv)
     implementation(projects.social.vvo)
     implementation(projects.social.xqt)
+    // Opt-in adult-content platform: excluded from store builds unless the flag is set.
+    if (providers.gradleProperty("flare.experimentalPlatforms").orNull == "true") {
+        implementation(projects.social.xhamster)
+    }
     implementation(projects.feature.login)
     implementation(projects.feature.subscription)
     implementation(projects.feature.tab)

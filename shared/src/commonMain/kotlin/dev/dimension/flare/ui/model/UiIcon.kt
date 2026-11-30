@@ -66,6 +66,7 @@ public enum class UiIcon {
     Pixiv,
     Fanbox,
     Eye,
+    Xhamster,
 }
 
 /**

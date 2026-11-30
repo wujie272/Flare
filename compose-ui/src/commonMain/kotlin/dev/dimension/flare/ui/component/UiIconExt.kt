@@ -110,4 +110,6 @@ public fun UiIcon.toImageVector(): ImageVector =
         UiIcon.X -> FontAwesomeIcons.Brands.XTwitter
         UiIcon.Weibo -> FontAwesomeIcons.Brands.Weibo
         UiIcon.Translate -> FontAwesomeIcons.Solid.Language
+        // No Font Awesome brand glyph exists; the platform is experimental and opt-in.
+        UiIcon.Xhamster -> FontAwesomeIcons.Solid.Tv
     }

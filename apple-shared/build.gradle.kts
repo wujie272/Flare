@@ -21,22 +21,30 @@ kotlin {
     }
 
     val commonExportedProjects =
-        listOf(
-            projects.shared,
-            projects.social.bluesky,
-            projects.social.fanbox,
-            projects.social.mastodon,
-            projects.social.misskey,
-            projects.social.pixiv,
-            projects.social.vvo,
-            projects.social.xqt,
-            projects.feature.loginApi,
-            projects.feature.login,
-            projects.feature.subscription,
-            projects.feature.tab,
-            projects.feature.agent,
-            projects.feature.plugin,
-        )
+        buildList {
+            addAll(
+                listOf(
+                    projects.shared,
+                    projects.social.bluesky,
+                    projects.social.fanbox,
+                    projects.social.mastodon,
+                    projects.social.misskey,
+                    projects.social.pixiv,
+                    projects.social.vvo,
+                    projects.social.xqt,
+                    projects.feature.loginApi,
+                    projects.feature.login,
+                    projects.feature.subscription,
+                    projects.feature.tab,
+                    projects.feature.agent,
+                    projects.feature.plugin,
+                ),
+            )
+            // Opt-in adult-content platform: excluded from store builds unless the flag is set.
+            if (providers.gradleProperty("flare.experimentalPlatforms").orNull == "true") {
+                add(projects.social.xhamster)
+            }
+        }
 
     listOf("iosArm64", "iosSimulatorArm64", "macosArm64")
         .map { targetName -> targets.getByName(targetName) as KotlinNativeTarget }
@@ -70,6 +78,10 @@ kotlin {
                 api(projects.social.pixiv)
                 api(projects.social.vvo)
                 api(projects.social.xqt)
+                // Opt-in adult-content platform: excluded from store builds unless the flag is set.
+                if (providers.gradleProperty("flare.experimentalPlatforms").orNull == "true") {
+                    api(projects.social.xhamster)
+                }
                 api(projects.feature.loginApi)
                 api(projects.feature.login)
                 api(projects.feature.subscription)
