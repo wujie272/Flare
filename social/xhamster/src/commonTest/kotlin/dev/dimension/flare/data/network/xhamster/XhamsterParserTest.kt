@@ -51,6 +51,14 @@ class XhamsterParserTest {
     }
 
     @Test
+    fun recommendationCarouselDoesNotLeakIntoTheMainListing() {
+        // The fixture carries both searchResult and layoutPage.videoListProps; the first
+        // non-empty candidate must win, otherwise a search page shows recommendations too.
+        val thumbs = XhamsterParser.parseThumbs(listingHtml)
+        assertTrue(thumbs.none { it.id == "1004" }, "layoutPage rows leaked into the search listing")
+    }
+
+    @Test
     fun fallsBackToLayoutPageWhenSearchIsAbsent() {
         val html =
             """

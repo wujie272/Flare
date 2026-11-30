@@ -114,15 +114,18 @@ internal object XhamsterParser {
     }
 
     fun thumbRows(initials: JsonObject): List<JsonObject> {
-        val found = mutableListOf<JsonObject>()
+        // First non-empty candidate wins: a page can ship its main listing next to a
+        // recommendation carousel, and accumulating both would pollute the timeline
+        // (a search page would also show unrelated recommended videos).
         THUMB_PATHS.forEach { path ->
             val rows = initials.valueAt(path) as? JsonArray ?: return@forEach
-            rows.forEach { row -> (row as? JsonObject)?.let(found::add) }
+            val objects = rows.mapNotNull { it as? JsonObject }
+            if (objects.isNotEmpty()) return objects
         }
-        if (found.isNotEmpty()) return found
         // Last resort: any `videoThumbProps` array anywhere in the tree.
-        collectThumbArrays(initials, found, depth = 0)
-        return found
+        val fallback = mutableListOf<JsonObject>()
+        collectThumbArrays(initials, fallback, depth = 0)
+        return fallback
     }
 
     private fun collectThumbArrays(
